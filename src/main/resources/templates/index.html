@@ -8,9 +8,14 @@
 <body>
 <main class="container">
     <h1>Top 100 Hacker News Stories</h1>
+
+    <div th:if="${totalPages > 1}" th:insert="~{fragments/pagination :: pagination(currentPage=${currentPage}, totalPages=${totalPages})}"></div>
+
     <div th:each="story : ${stories}"
          th:insert="~{fragments/news-item :: news-item(story=${story})}">
     </div>
+
+    <div th:if="${totalPages > 1}" th:insert="~{fragments/pagination :: pagination(currentPage=${currentPage}, totalPages=${totalPages})}"></div>
 </main>
 </body>
 </html>

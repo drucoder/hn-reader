@@ -9,6 +9,10 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -94,5 +98,17 @@ public class PostService {
         }
         postRepository.saveAll(posts);
         log.info("Saved {} posts to database", posts.size());
+    }
+
+    /**
+     * Получает посты с пагинацией из БД
+     */
+    public Page<Post> findPostsPaginated(List<Integer> ids, int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page - 1, size, Sort.by(Sort.Direction.DESC, "id"));
+        return postRepository.findAllByIdIn(ids, pageRequest);
+    }
+
+    public List<Post> findAll() {
+        return postRepository.findAll();
     }
 }
