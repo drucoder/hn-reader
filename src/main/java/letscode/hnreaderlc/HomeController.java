@@ -122,6 +122,6 @@ public class HomeController {
         model.addAttribute("totalPages", totalPages);
         model.addAttribute("pageSize", PAGE_SIZE);
 
-        return "index";
+        return "next/index";
     }
 }
